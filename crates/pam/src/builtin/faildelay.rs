@@ -7,7 +7,7 @@ use crate::error::PamStatus;
 use crate::handle::PamHandle;
 use crate::module::{ModuleHooks, ModuleId};
 
-fn set_delay(_pamh: &mut PamHandle, _flags: i32, args: &[String]) -> PamStatus {
+fn set_delay(pamh: &mut PamHandle, _flags: i32, args: &[String]) -> PamStatus {
     let mut delay_us: u32 = 2_000_000; // 2 seconds default
 
     for arg in args {
@@ -18,7 +18,7 @@ fn set_delay(_pamh: &mut PamHandle, _flags: i32, args: &[String]) -> PamStatus {
         }
     }
 
-    std::thread::sleep(std::time::Duration::from_micros(delay_us as u64));
+    let _ = pamh.fail_delay(delay_us);
 
     PamStatus::new(PAM_SUCCESS)
 }
