@@ -189,6 +189,13 @@ impl PathsConfig {
     pub fn skel_dir(&self) -> String {
         format!("{}/skel", self.etc_dir)
     }
+    /// Mail spool directories checked by `pam_mail`, in lookup order.
+    pub fn mail_spool_dirs(&self) -> [String; 2] {
+        [
+            format!("{}/var/mail", self.prefix),
+            format!("{}/var/spool/mail", self.prefix),
+        ]
+    }
     /// `pam_env.conf`.
     pub fn pam_env_conf(&self) -> String {
         format!("{}/security/pam_env.conf", self.etc_dir)
