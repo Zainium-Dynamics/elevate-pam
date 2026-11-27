@@ -14,12 +14,13 @@ fn check_mail(pamh: &mut PamHandle, _flags: i32, _args: &[String]) -> PamStatus 
         None => return PamStatus::new(PAM_SUCCESS),
     };
 
-    let spool_path = PathBuf::from("/var/mail").join(user);
-    let alt_spool = PathBuf::from("/var/spool/mail").join(user);
+    let has_mail = crate::paths::get()
+        .mail_spool_dirs()
+        .into_iter()
+        .map(|dir| PathBuf::from(dir).join(user))
+        .any(|path| path.exists() && path.metadata().map(|m| m.len() > 0).unwrap_or(false));
 
-    if (spool_path.exists() && spool_path.metadata().map(|m| m.len() > 0).unwrap_or(false))
-        || (alt_spool.exists() && alt_spool.metadata().map(|m| m.len() > 0).unwrap_or(false))
-    {
+    if has_mail {
         println!("You have mail.");
     }
 
