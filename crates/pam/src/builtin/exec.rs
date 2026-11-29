@@ -8,10 +8,21 @@ use crate::error::PamStatus;
 use crate::handle::PamHandle;
 use crate::module::{ModuleHooks, ModuleId};
 
+/// Upstream pam_exec(8) control args, which precede the program path and
+/// are not part of the command line to run.
+fn is_control_arg(arg: &str) -> bool {
+    matches!(
+        arg,
+        "debug" | "expose_authtok" | "seteuid" | "stdout" | "quiet"
+    ) || arg.starts_with("log=")
+        || arg.starts_with("type=")
+}
+
 fn exec_hook(pamh: &mut PamHandle, _flags: i32, args: &[String]) -> PamStatus {
-    if args.is_empty() {
-        return PamStatus::new(PAM_AUTH_ERR);
-    }
+    let args = match args.iter().position(|a| !is_control_arg(a)) {
+        Some(idx) => &args[idx..],
+        None => return PamStatus::new(PAM_AUTH_ERR),
+    };
 
     let user = pamh.user().unwrap_or_default();
 
@@ -21,6 +32,7 @@ fn exec_hook(pamh: &mut PamHandle, _flags: i32, args: &[String]) -> PamStatus {
     let mut cmd = Command::new(cmd_name);
     cmd.args(cmd_args);
     cmd.env("PAM_USER", user);
+    cmd.env("PAM_SERVICE", pamh.service());
 
     match cmd.status() {
         Ok(status) if status.success() => PamStatus::new(PAM_SUCCESS),
