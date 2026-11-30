@@ -25,7 +25,7 @@ fn check_usertype(pamh: &mut PamHandle, _flags: i32, args: &[String]) -> PamStat
     let ok = match target_type {
         "system" | "sys" => is_sys,
         "regular" | "normal" => !is_sys,
-        _ => true,
+        _ => false,
     };
 
     if ok {
