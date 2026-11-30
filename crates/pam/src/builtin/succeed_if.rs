@@ -33,7 +33,7 @@ fn eval_condition(pamh: &mut PamHandle, _flags: i32, args: &[String]) -> PamStat
             Some(pw) => pw.gid.to_string(),
             None => return PamStatus::new(PAM_AUTH_ERR),
         },
-        _ => return PamStatus::new(PAM_SUCCESS),
+        _ => return PamStatus::new(PAM_AUTH_ERR),
     };
 
     let matched = match op.as_str() {
@@ -43,7 +43,7 @@ fn eval_condition(pamh: &mut PamHandle, _flags: i32, args: &[String]) -> PamStat
         "<=" => field_val.parse::<u32>().unwrap_or(0) <= expected.parse::<u32>().unwrap_or(0),
         ">" => field_val.parse::<u32>().unwrap_or(0) > expected.parse::<u32>().unwrap_or(0),
         "<" => field_val.parse::<u32>().unwrap_or(0) < expected.parse::<u32>().unwrap_or(0),
-        _ => true,
+        _ => false,
     };
 
     if matched {
