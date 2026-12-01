@@ -26,12 +26,6 @@ fn check(pamh: &mut PamHandle, _flags: i32, args: &[String]) -> PamStatus {
     };
     let group = arg_value(args, "group").unwrap_or("wheel");
     let deny = arg_has(args, "deny");
-    let root_only = arg_has(args, "root_only");
-
-    if root_only {
-        // only enforce when target is root — here we check requesting context
-        // simplified: check if service implies elevate to root
-    }
 
     let member = match is_group_member(&user, group) {
         Ok(m) => m,
