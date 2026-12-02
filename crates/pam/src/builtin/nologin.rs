@@ -4,7 +4,7 @@ use alloc::string::String;
 use std::fs;
 use std::path::Path;
 
-use crate::constants::{PAM_AUTH_ERR, PAM_SUCCESS, PAM_USER_UNKNOWN};
+use crate::constants::{PAM_AUTH_ERR, PAM_SUCCESS};
 use crate::error::PamStatus;
 use crate::handle::PamHandle;
 use crate::module::{arg_value, ModuleHooks, ModuleId};
@@ -43,7 +43,6 @@ fn check(pamh: &mut PamHandle, flags: i32, args: &[String]) -> PamStatus {
             crate::log::info(pamh, &msg);
         }
     }
-    let _ = args;
     PamStatus::new(PAM_AUTH_ERR)
 }
 
@@ -52,9 +51,4 @@ fn is_root_user(user: &str) -> bool {
         return true;
     }
     crate::modutil::passwd_by_name(user).is_some_and(|pw| pw.uid == 0)
-}
-
-#[allow(dead_code)]
-fn _unknown() -> PamStatus {
-    PamStatus::new(PAM_USER_UNKNOWN)
 }
