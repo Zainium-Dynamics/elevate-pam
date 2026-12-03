@@ -5,7 +5,7 @@ use std::fs;
 use std::io::{BufRead, BufReader};
 use std::path::Path;
 
-use crate::constants::{PAM_IGNORE, PAM_SUCCESS};
+use crate::constants::PAM_SUCCESS;
 use crate::error::PamStatus;
 use crate::handle::PamHandle;
 use crate::module::{arg_has, arg_value, ModuleHooks, ModuleId};
@@ -98,7 +98,14 @@ fn load_pam_env_conf(pamh: &mut PamHandle, path: &str) -> Result<(), ()> {
                 override_v = Some(v.trim_matches('"'));
             }
         }
-        let value = override_v.or(default);
+        // OVERRIDE always wins; DEFAULT only fills in a var that isn't set yet.
+        let value = override_v.or_else(|| {
+            if pamh.getenv(var).is_some() {
+                None
+            } else {
+                default
+            }
+        });
         if let Some(v) = value {
             let entry = format!("{var}={v}");
             let _ = pamh.putenv(&entry);
@@ -109,9 +116,4 @@ fn load_pam_env_conf(pamh: &mut PamHandle, path: &str) -> Result<(), ()> {
 
 fn home_dir(user: &str) -> Option<String> {
     crate::modutil::passwd_by_name(user).map(|pw| pw.dir)
-}
-
-#[allow(dead_code)]
-fn _ignore() -> PamStatus {
-    PamStatus::new(PAM_IGNORE)
 }
