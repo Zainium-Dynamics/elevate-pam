@@ -51,10 +51,13 @@ fn apply_limits(user: &str, conf: &str) -> Result<(), String> {
             continue;
         }
         let domain = parts[0];
-        if domain != "*" && domain != user && !domain.starts_with('@') {
+        if let Some(group) = domain.strip_prefix('@') {
+            if !crate::modutil::user_in_group(user, group).unwrap_or(false) {
+                continue;
+            }
+        } else if domain != "*" && domain != user {
             continue;
         }
-        // @group matching skipped for brevity unless domain == user or *
         let limit_type = parts[1]; // soft/hard/-
         let item = parts[2];
         let value = parts[3];
