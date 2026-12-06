@@ -14,7 +14,8 @@ fn log_warn(pamh: &mut PamHandle, _flags: i32, _args: &[String]) -> PamStatus {
 
     let msg = format!("pam_warn: service={} user={}", service, user);
     let c_fmt = CString::new("%s").unwrap();
-    let c_msg = CString::new(msg).unwrap();
+    let c_msg = CString::new(msg)
+        .unwrap_or_else(|_| CString::new("pam_warn: unrepresentable message").unwrap());
 
     unsafe {
         libc::syslog(4, c_fmt.as_ptr(), c_msg.as_ptr()); // 4 = LOG_WARNING
