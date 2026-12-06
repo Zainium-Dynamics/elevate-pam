@@ -18,7 +18,8 @@ fn log_debug(pamh: &mut PamHandle, _flags: i32, args: &[String]) -> PamStatus {
         service, user, extra
     );
     let c_fmt = CString::new("%s").unwrap();
-    let c_msg = CString::new(msg).unwrap();
+    let c_msg = CString::new(msg)
+        .unwrap_or_else(|_| CString::new("pam_debug: unrepresentable message").unwrap());
 
     unsafe {
         libc::syslog(7, c_fmt.as_ptr(), c_msg.as_ptr()); // 7 = LOG_DEBUG
