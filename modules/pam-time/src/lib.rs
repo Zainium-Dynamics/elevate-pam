@@ -1,4 +1,7 @@
-//! Shared module `pam_time.so` for elevate-pam — Time-based access control evaluator.
+//! Shared module `pam_time.so` for elevate-pam.
+//!
+//! Currently a no-op stub: it always returns `PAM_SUCCESS` and does not
+//! evaluate `time.conf` rules yet.
 
 use elevate_pam::constants::*;
 use std::os::raw::{c_char, c_int, c_void};
