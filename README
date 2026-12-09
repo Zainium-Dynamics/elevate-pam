@@ -10,9 +10,8 @@ can still be read when built with the legacy_pamd feature.
 
 It is used by elevate, but nothing here depends on it.
 
-It works for the stacks we use, but it is young. chauthtok in the builtin
-pam_unix is not finished (it returns PAM_AUTHTOK_ERR), so be careful with
-password-change stacks.
+It works for the stacks we use, but it is young, and a few builtin modules
+are still stubs (pam_time doesn't evaluate time.conf yet, for one).
 
 Layout
 ------
