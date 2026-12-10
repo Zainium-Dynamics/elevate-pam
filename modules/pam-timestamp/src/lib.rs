@@ -3,10 +3,9 @@
 use elevate_pam::constants::*;
 use elevate_pam::handle::PamHandle;
 use elevate_pam::types::ItemType;
-use std::fs;
 use std::os::raw::{c_char, c_int, c_void};
 use std::path::PathBuf;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::SystemTime;
 
 fn ts_dir() -> PathBuf {
     PathBuf::from(elevate_pam::paths::get().timestamp_dir())
@@ -47,14 +46,10 @@ pub unsafe extern "C" fn pam_sm_authenticate(
         }
     }
 
-    // Touch timestamp on success
-    let _ = fs::create_dir_all(ts_dir());
-    let now = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0);
-    let _ = fs::write(&file_path, now.to_string());
-
+    // No grace-period cookie, or it's stale: fail. Creating a fresh cookie
+    // on real success (so the *next* call gets the grace period) isn't
+    // implemented yet -- that has to happen after a real auth success
+    // elsewhere in the stack, not here on this call's own failure path.
     PAM_AUTH_ERR
 }
 
