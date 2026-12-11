@@ -22,7 +22,10 @@ MODDIR="${MODDIR:-${LIBDIR}/security}"
 BINDIR="${BINDIR:-${D}/bin}"
 INCLUDEDIR="${INCLUDEDIR:-${D}/include}"
 MODULES=(pam_unix pam_env pam_limits pam_access pam_deny pam_permit pam_rootok
-         pam_wheel pam_nologin pam_securetty pam_faillock pam_mkhomedir)
+         pam_wheel pam_nologin pam_securetty pam_faillock pam_mkhomedir
+         pam_listfile pam_stress pam_tally2 pam_pwhistory pam_keyinit
+         pam_filter pam_ftp pam_xauth pam_cap pam_loginuid pam_systemd
+         pam_namespace pam_timestamp pam_time pam_group pam_canonicalize_user)
 
 cd "$ROOT"
 echo "==> Building (release)"
