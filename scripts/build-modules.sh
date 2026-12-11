@@ -9,6 +9,10 @@ cargo build --workspace --"$PROFILE" \
   -p pam-unix -p pam-env -p pam-limits -p pam-access \
   -p pam-deny -p pam-permit -p pam-rootok -p pam-wheel \
   -p pam-nologin -p pam-securetty -p pam-faillock -p pam-mkhomedir \
+  -p pam-listfile -p pam-stress -p pam-tally2 -p pam-pwhistory \
+  -p pam-keyinit -p pam-filter -p pam-ftp -p pam-xauth \
+  -p pam-cap -p pam-loginuid -p pam-systemd -p pam-namespace \
+  -p pam-timestamp -p pam-time -p pam-group -p pam-canonicalize-user \
   -p elevate-pam-cli
 
 echo "Artifacts under target/$PROFILE/"
