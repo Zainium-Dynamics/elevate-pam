@@ -50,7 +50,8 @@ macro_rules! sm {
                 return PAM_SYSTEM_ERR;
             };
             let args = args_from_c(argc, argv);
-            let id = ModuleId::normalize("unix"); // fallback / integrate
+            // Not implemented yet: just defers to pam_unix, no history of its own.
+            let id = ModuleId::normalize("unix");
             let Some(hooks) = elevate_pam::module::global::get(&id) else {
                 return PAM_MODULE_UNKNOWN;
             };
