@@ -52,7 +52,10 @@ pub unsafe extern "C" fn pam_sm_authenticate(
         return PAM_SYSTEM_ERR;
     }
     let h = &mut *(pamh as *mut PamHandle);
-    let (_item, sense, file, onerr) = parse_args(argc, argv);
+    let (item, sense, file, onerr) = parse_args(argc, argv);
+    // Only item=user is implemented; any other item still matches on
+    // username rather than the field it names (rhost, tty, ...).
+    let _ = &item;
 
     let username: String = match h.get_item_str(ItemType::User) {
         Some(u) => u.to_string(),
