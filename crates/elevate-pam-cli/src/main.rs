@@ -180,8 +180,10 @@ fn main() {
             };
             assert_eq!(global.build.primary_category(), BuildCategory::Standalone);
 
-            // Prefer local config/services during dev
-            if std::path::Path::new("config/services").is_dir() {
+            // Prefer local config/services during dev builds only -- a
+            // release binary must not pick up an unrelated directory that
+            // happens to be named config/services in the caller's cwd.
+            if cfg!(debug_assertions) && std::path::Path::new("config/services").is_dir() {
                 global.paths.services_dir = "config/services".into();
                 global.paths.conf_dir = "config".into();
             }
