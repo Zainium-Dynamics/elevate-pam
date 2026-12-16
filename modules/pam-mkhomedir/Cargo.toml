@@ -3,7 +3,7 @@ name = "pam-mkhomedir"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "elevate-pam permit module"
+description = "elevate-pam mkhomedir module (create home directory on first login)"
 publish = false
 
 [lib]
