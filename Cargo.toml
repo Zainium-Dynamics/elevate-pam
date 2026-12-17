@@ -53,9 +53,7 @@ rust-version = "1.96"
 license = "MIT OR Apache-2.0"
 authors = ["alizain <alizain@zainiumdynamics.tech>"]
 homepage = "https://zainiumdynamics.tech"
-repository = "https://github.com/Zainium-Dynamics/elevate-privilege"
-categories = ["authentication", "os::linux-apis"]
-keywords = ["pam", "authentication", "linux", "security"]
+repository = "https://github.com/Zainium-Dynamics/elevate-pam"
 
 [workspace.dependencies]
 elevate-pam = { path = "crates/pam", version = "1.0.1" }
